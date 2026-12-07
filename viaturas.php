@@ -1,4 +1,12 @@
+<?php
+require __DIR__ . '/bd/ligacao.php';
 
+$sql = 'SELECT * FROM viaturas';
+$viaturas = $bd->query($sql)->fetchAll();
+
+
+
+?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -90,8 +98,7 @@
 <div class="lista-viaturas">
 
     
-<!-- BMW SÉRIE 1 -->
-
+<?php  foreach ($viaturas as $viatura): ?>
 <div class="cartao" data-categoria="economicos">
 
     <div class="imagem-viatura">
@@ -99,9 +106,9 @@
              alt="BMW Série 1">
     </div>
 
-    <h3>BMW Série 1</h3>
+    <h3><?= $viatura['Marca'] ?> <?= $viaturas ['modelo'] ?></h3>
 
-    <p>45 € / dia</p>
+    <p><? $viatura ['preco'] ?> €/ dia</p>
 
    
     <div class="caracteristicas">
@@ -112,126 +119,7 @@
 
     <a href="reservas.html?viatura=45">Reservar agora</a>
 </div>
-<!-- PEUGEOT 3008 -->
-
-<div class="cartao" data-categoria="suv">
-
-    <div class="imagem-viatura">
-        <img src="Imagens/viaturas/peugeot-3008.jpg"
-             alt="Peugeot 3008">
-    </div>
-
-    <h3>Peugeot 3008</h3>
-
-    <p>55 € / dia</p>
-
-    <div class="caracteristicas">
-        <span>5 lugares</span>
-        <span>Automática</span>
-        <span>Diesel</span>
-    </div>
-
-    <a href="reservas.html?viatura=55">Reservar agora</a>
-</div>
-
-
-<!-- RENAULT CLIO -->
-
-<div class="cartao" data-categoria="economicos">
-
-    <div class="imagem-viatura">
-        <img src="Imagens/viaturas/renault-clio.jpg"
-             alt="Renault Clio">
-    </div>
-
-    <h3>Renault Clio</h3>
-
-    <p>40 € / dia</p>
-
-    <div class="caracteristicas">
-        <span>5 lugares</span>
-        <span>Automática</span>
-        <span>Gasolina</span>
-    </div>
-
-    <a href="reservas.html?viatura=40">Reservar agora</a>
-
-</div>
-<!-- MERCEDES-BENZ CLASSE E -->
-
-<div class="cartao" data-categoria="sedan">
-
-    <div class="imagem-viatura">
-        <img src="Imagens/viaturas/mercedes-classe-e.jpg"
-             alt="Mercedes-Benz Classe E">
-    </div>
-
-    <h3>Mercedes-Benz Classe E</h3>
-
-    <p>75 € / dia</p>
-
-    <div class="caracteristicas">
-        <span>5 lugares</span>
-        <span>Automática</span>
-        <span>Diesel</span>
-    </div>
-
-   <a href="reservas.html?viatura=75">Reservar agora</a>
-
-</div>
-<!-- AUDI A8 -->
-
-<div class="cartao" data-categoria="sedan">
-
-    <div class="imagem-viatura">
-        <img src="Imagens/viaturas/audi-a8.jpg"
-             alt="Audi A8">
-    </div>
-
-    <h3>Audi A8</h3>
-
-    <p>85 € / dia</p>
-
-    <div class="caracteristicas">
-        <span>5 lugares</span>
-        <span>Automática</span>
-        <span>Diesel</span>
-    </div>
-
-    <a href="reservas.html?viatura=85">Reservar agora</a>
-
-</div>
-
-<!-- TOYOTA PRADO -->
-
-<div class="cartao" data-categoria="suv">
-
-    <div class="imagem-viatura">
-        <img src="Imagens/viaturas/toyota-prado.jpg"
-             alt="Toyota Prado">
-    </div>
-
-    <h3>Toyota Prado</h3>
-
-    <p>95 € / dia</p>
-
-    <div class="caracteristicas">
-        <span>7 lugares</span>
-        <span>Automática</span>
-        <span>Diesel</span>
-    </div>
-
-    <a href="reservas.html?viatura=95">Reservar agora</a>
-</div>
-
-
-</div>
-
-
-
-        </section>
-
-    </main>
+<?php  endforeach?>
 
     <!-- RODAPÉ -->
 
