@@ -1,4 +1,23 @@
+<?php
 
+require_once __DIR__ . '/ligacao.php';
+
+// Ir buscar as três viaturas em destaque.
+$sql = "SELECT * FROM viaturas
+        WHERE (marca = 'BMW' AND modelo = 'Série 1')
+        OR (marca = 'Peugeot' AND modelo = '3008')
+        OR (marca = 'Renault' AND modelo = 'Clio')";
+
+$viaturas = $bd->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+
+// Associar cada viatura à sua imagem.
+$imagens = [
+    'BMW Série 1' => 'bmw-serie1.jpg',
+    'Peugeot 3008' => 'peugeot-3008.jpg',
+    'Renault Clio' => 'renault-clio.jpg'
+];
+
+?>
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -23,17 +42,15 @@
     </div>
 
     <div class="acoes-menu">
-        <button class="botao-menu" id="botaoMenu">☰</button>
-        <a href="login.html" class="botao-entrar">Login</a>
-    </div>
+    <button class="botao-menu" id="botaoMenu">☰</button>
+</div>
 
-    <nav id="menuNavegacao">
-        <a href="index.html">Início</a>
-        <a href="viaturas.html">Viaturas</a>
-        <a href="reservas.html">Reservas</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="contactos.html">Contactos</a>
-    </nav>
+<nav id="menuNavegacao">
+    <a href="index.php">Início</a>
+    <a href="viaturas.php">Viaturas</a>
+    <a href="sobre.html">Sobre nós</a>
+    <a href="contactos.html">Contactos</a>
+</nav>
 
 </header>
 
@@ -116,73 +133,52 @@
 
 
         <!-- VIATURAS EM DESTAQUE -->
-        
+
 <section class="destaques">
 
     <h2>Viaturas em destaque</h2>
 
     <div class="lista-viaturas">
 
-        
-      <div class="cartao">
+        <?php foreach ($viaturas as $viatura): ?>
 
-      <div class="imagem-viatura">
-        <img src="./Imagens/viaturas/bmw-serie1.jpg"
-             alt="BMW Série 1">
-      </div>
+            <?php
+            $nome = $viatura['marca'] . ' ' . $viatura['modelo'];
+            $imagem = $imagens[$nome] ?? 'carro-principal.jpg';
+            ?>
 
-      <h3>BMW Série 1</h3>
+            <div class="cartao">
 
-      <p>45 € / dia</p>
+                <div class="imagem-viatura">
+                    <img
+                        src="Imagens/viaturas/<?= htmlspecialchars($imagem) ?>"
+                        alt="<?= htmlspecialchars($nome) ?>"
+                    >
+                </div>
 
-      <div class="caracteristicas">
-        <span>5 lugares</span>
-        <span>Manual</span>
-        <span>Diesel</span>
-      </div>
+                <h3><?= htmlspecialchars($nome) ?></h3>
 
-      <a href="viaturas.html">Ver detalhes</a>
+                <p><?= htmlspecialchars((string)$viatura['preco']) ?> € / dia</p>
 
-    </div>
+                <div class="caracteristicas">
+                    <span><?= htmlspecialchars((string)$viatura['lugares']) ?> lugares</span>
+                    <span><?= htmlspecialchars($viatura['caixa']) ?></span>
+                    <span><?= htmlspecialchars($viatura['combustivel']) ?></span>
+                </div>
 
+                <a href="reservas.php?id=<?= (int)$viatura['id'] ?>">
+                    Reservar agora
+                </a>
 
-        <div class="cartao">
-        <div class="imagem-viatura">
-               <img src="./Imagens/viaturas/peugeot-3008.jpg" alt="Peugeot 3008">
-        </div>
+            </div>
 
-            <h3>Peugeot 3008</h3>
-            <p>55 € / dia</p>
-           
-        
-        <div class="caracteristicas">
-              <span>5 lugares</span>
-              <span>Automática</span>
-              <span>Diesel</span>
-        </div>
-         <a href="viaturas.html">Ver detalhes</a>
-
-    </div>
-
-        <div class="cartao">
-           <div class="imagem-viatura">
-              <img src="./Imagens/viaturas/renault-clio.jpg" alt="Renault Clio">
-           </div>
-
-            <h3>Renault Clio</h3>
-            <p>40 € / dia</p>
-            
-          <div class="caracteristicas">
-            <span>5 lugares</span>
-            <span>Automática</span>
-            <span>Gasolina</span>
-          </div>
-            <a href="viaturas.html">Ver detalhes</a>
-        
+        <?php endforeach; ?>
 
     </div>
 
 </section>
+        
+
 
 
     </main>

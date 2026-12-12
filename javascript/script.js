@@ -108,6 +108,7 @@ if (listaViaturas && pesquisa && ordenarPreco) {
 /* CALCULADORA DE RESERVAS */
 /* ================================= */
 
+
 const formReserva = document.querySelector("#formReserva");
 
 if (formReserva) {
@@ -119,26 +120,17 @@ if (formReserva) {
     const localReserva = document.querySelector("#localReserva");
 
     // RECEBER DADOS DA PESQUISA DA PÁGINA INICIAL
+    const parametros = new URLSearchParams(window.location.search);
 
-const parametros = new URLSearchParams(window.location.search);
+    const localRecebido = parametros.get("local");
+    const levantamentoRecebido = parametros.get("levantamento");
+    const devolucaoRecebida = parametros.get("devolucao");
 
-const localRecebido = parametros.get("local");
-const levantamentoRecebido = parametros.get("levantamento");
-const devolucaoRecebida = parametros.get("devolucao");
+    if (localRecebido) localReserva.value = localRecebido;
+    if (levantamentoRecebido) levantamento.value = levantamentoRecebido;
+    if (devolucaoRecebida) devolucao.value = devolucaoRecebida;
 
-if (localRecebido) {
-    localReserva.value = localRecebido;
-}
-
-if (levantamentoRecebido) {
-    levantamento.value = levantamentoRecebido;
-}
-
-if (devolucaoRecebida) {
-    devolucao.value = devolucaoRecebida;
-}
-
-    // Impedir datas anteriores a hoje
+    // IMPEDIR DATAS ANTERIORES A HOJE
     const hoje = new Date();
     hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
 
@@ -147,7 +139,7 @@ if (devolucaoRecebida) {
     levantamento.min = dataAtual;
     devolucao.min = dataAtual;
 
-    // Calcular o preço
+    // CALCULAR O PREÇO
     function calcularPreco() {
 
         if (!viatura.value || !levantamento.value || !devolucao.value) {
@@ -173,16 +165,9 @@ if (devolucaoRecebida) {
             total.toFixed(2).replace(".", ",") + " €";
     }
 
-    // SELECIONAR AUTOMATICAMENTE A VIATURA
-   
-    const precoRecebido = parametros.get("viatura");
+    calcularPreco();
 
-    if (precoRecebido) {
-        viatura.value = precoRecebido;
-        calcularPreco();
-    }
-
-    // Atualizar a data mínima de devolução
+    // ATUALIZAR A DATA MÍNIMA DE DEVOLUÇÃO
     levantamento.addEventListener("change", function() {
 
         devolucao.min = levantamento.value;
@@ -194,16 +179,15 @@ if (devolucaoRecebida) {
         calcularPreco();
     });
 
-    // Recalcular quando mudar a viatura ou a devolução
+    // RECALCULAR O PREÇO
     viatura.addEventListener("change", calcularPreco);
     devolucao.addEventListener("change", calcularPreco);
 
-    // Impedir envio com datas inválidas
+    // VALIDAR O FORMULÁRIO ANTES DE ENVIAR
     formReserva.addEventListener("submit", function(event) {
 
-        event.preventDefault();
-
         if (!viatura.value || !levantamento.value || !devolucao.value) {
+            event.preventDefault();
             alert("Preencha todos os campos da reserva.");
             return;
         }
@@ -212,17 +196,19 @@ if (devolucaoRecebida) {
         const fim = new Date(devolucao.value + "T00:00:00");
 
         if (fim <= inicio) {
+            event.preventDefault();
             alert("A data de devolução deve ser posterior à data de levantamento.");
             return;
         }
 
         calcularPreco();
 
-        alert("Reserva preenchida com sucesso! O pedido ainda não foi enviado para um servidor.");
-
+        
+        // o formulário será enviado automaticamente para o PHP.
     });
 
 }
+
 
 
 /* ================================= */
@@ -339,7 +325,7 @@ if (formPesquisa) {
         parametros.set("devolucao", devolucao.value);
 
         // Encaminhar para a página de reservas
-        window.location.href = "reservas.html?" + parametros.toString();
+        window.location.href = "viaturas.php?" + parametros.toString();
 
     });
 

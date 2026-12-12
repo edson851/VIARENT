@@ -1,12 +1,37 @@
+
 <?php
-require __DIR__ . '/bd/ligacao.php';
 
-$sql = 'SELECT * FROM viaturas';
-$viaturas = $bd->query($sql)->fetchAll();
+// Importa a ligação à base de dados.
+require_once __DIR__ . '/ligacao.php';
 
+// Verifica se a ligação à base de dados foi criada.
+if (!isset($bd)) {
+    die("Erro: a ligação à base de dados não foi criada.");
+}
+
+// Consulta todas as viaturas existentes.
+$sql = "SELECT * FROM viaturas";
+
+// Executa a consulta e guarda os resultados.
+$viaturas = $bd->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+
+// Receber os dados da pesquisa da página inicial.
+$local = $_GET['local'] ?? '';
+$levantamento = $_GET['levantamento'] ?? '';
+$devolucao = $_GET['devolucao'] ?? '';
+
+
+// 3. ASSOCIAÇÃO DAS IMAGENS ÀS VIATURAS
+// Cada nome de viatura está associado ao respetivo ficheiro de imagem.
+$imagens = [
+    'BMW Série 1' => 'bmw-serie1.jpg',
+    'Renault Clio' => 'renault-clio.jpg',
+    'Peugeot 3008' => 'peugeot-3008.jpg'
+];
 
 
 ?>
+
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -16,37 +41,39 @@ $viaturas = $bd->query($sql)->fetchAll();
 
     <title>VIARENT - Viaturas</title>
 
+    <!-- Liga o ficheiro CSS responsável pelo aspeto visual da página. -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
-<header class="cabecalho">
+    <!-- 3. CABEÇALHO DO SITE -->
+    <header class="cabecalho">
 
-    <div class="logo">
-        <a href="index.html">
-            <img src="Imagens/logotipo.png" alt="Logótipo VIARENT">
-        </a>
-    </div>
+        <!-- Logótipo da VIARENT -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="Imagens/logotipo.png" alt="Logótipo VIARENT">
+            </a>
+        </div>
 
-    <div class="acoes-menu">
-        <button class="botao-menu" id="botaoMenu">☰</button>
-        <a href="login.html" class="botao-entrar">Login</a>
-    </div>
+        <!-- Botão para abrir o menu em dispositivos móveis -->
+        <div class="acoes-menu">
+            <button class="botao-menu" id="botaoMenu">☰</button>
+        </div>
 
-    <nav id="menuNavegacao">
-        <a href="index.html">Início</a>
-        <a href="viaturas.html">Viaturas</a>
-        <a href="reservas.html">Reservas</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="contactos.html">Contactos</a>
-    </nav>
+        <!-- Menu principal de navegação -->
+        <nav id="menuNavegacao">
+            <a href="index.html">Início</a>
+            <a href="viaturas.php">Viaturas</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="contactos.html">Contactos</a>
+        </nav>
 
-</header>
+    </header>
 
-    <!-- CONTEÚDO PRINCIPAL -->
 
+    <!-- 4. CONTEÚDO PRINCIPAL -->
     <main>
 
         <section class="catalogo-viaturas">
@@ -55,81 +82,118 @@ $viaturas = $bd->query($sql)->fetchAll();
 
             <p>Encontre o automóvel ideal para a sua viagem.</p>
 
-             <!-- PESQUISA DE VIATURAS -->
 
-<div class="pesquisa-catalogo">
+            <!-- 5. CAMPO DE PESQUISA -->
+            <div class="pesquisa-catalogo">
 
-    <input
-        type="text"
-        id="pesquisaViatura"
-        placeholder="Pesquisar por marca ou modelo..."
-    >
+                <!-- Permite pesquisar uma viatura pela marca ou modelo. -->
+                <input
+                    type="text"
+                    id="pesquisaViatura"
+                    placeholder="Pesquisar por marca ou modelo..."
+                >
 
-</div>
+            </div>
 
 
+            <!-- 6. ORDENAÇÃO DOS PREÇOS -->
+            <div class="ordenacao">
 
-    <div class="categorias">
+                <label for="ordenarPreco">Ordenar por preço:</label>
 
-    <button class="categoria ativa" data-filtro="todos">Todas</button>
+                <select id="ordenarPreco">
+                    <option value="normal">Ordenação normal</option>
+                    <option value="menor">Preço mais baixo</option>
+                    <option value="maior">Preço mais alto</option>
+                </select>
 
-    <button class="categoria" data-filtro="economicos">Económicos</button>
+            </div>
 
-    <button class="categoria" data-filtro="suv">SUV</button>
 
-    <button class="categoria" data-filtro="sedan">Sedan</button>
+            <!-- 7. LISTA DE VIATURAS -->
+            <div class="lista-viaturas">
 
-</div>
-<!-- ORDENAÇÃO POR PREÇO -->
+                <?php foreach ($viaturas as $viatura): ?>
 
-<div class="ordenacao">
+                    <!-- Cada cartão representa uma viatura da base de dados. -->
+                    <div class="cartao">
 
-    <label for="ordenarPreco">Ordenar por preço:</label>
+                       
+        <!-- Imagem correspondente à viatura -->
+        <div class="imagem-viatura">
 
-    <select id="ordenarPreco">
-        <option value="normal">Ordenação normal</option>
-        <option value="menor">Preço mais baixo</option>
-        <option value="maior">Preço mais alto</option>
-    </select>
+              <?php
+              // Verifica se existe uma fotografia específica para esta viatura.
+              // Se não existir, utiliza a imagem genérica.
+              $imagem = $imagens[$viatura['nome']] ?? 'carro-principal.jpg';
+              ?>
 
-</div>
+             <img
+             src="Imagens/viaturas/<?= htmlspecialchars($imagem) ?>"
+             alt="<?= htmlspecialchars($viatura['nome']) ?>"
+             >
 
-  
-<div class="lista-viaturas">
+        </div>
 
-    
-<?php  foreach ($viaturas as $viatura): ?>
-<div class="cartao" data-categoria="economicos">
 
-    <div class="imagem-viatura">
-        <img src="Imagens/viaturas/bmw-serie1.jpg"
-             alt="BMW Série 1">
-    </div>
+                        <!-- Nome da viatura -->
+                        <h3>
+                            <?= htmlspecialchars($viatura['marca']) ?>
+                            <?= htmlspecialchars($viatura['modelo']) ?>
+                        </h3>
 
-    <h3><?= $viatura['Marca'] ?> <?= $viaturas ['modelo'] ?></h3>
+                        <!-- Preço diário do aluguer -->
+                        <p>
+                            <?= htmlspecialchars($viatura['preco']) ?> € / dia
+                        </p>
 
-    <p><? $viatura ['preco'] ?> €/ dia</p>
+                        <!-- Características da viatura -->
+                        <div class="caracteristicas">
 
-   
-    <div class="caracteristicas">
-        <span>5 lugares</span>
-        <span>Manual</span>
-        <span>Diesel</span>
-    </div>
+                            <span>
+                                <?= htmlspecialchars($viatura['lugares']) ?> lugares
+                            </span>
 
-    <a href="reservas.html?viatura=45">Reservar agora</a>
-</div>
-<?php  endforeach?>
+                            <span>
+                                <?= htmlspecialchars($viatura['caixa']) ?>
+                            </span>
 
-    <!-- RODAPÉ -->
+                            <span>
+                                <?= htmlspecialchars($viatura['combustivel']) ?>
+                            </span>
 
+                        </div>
+
+                          <!-- Envia o ID da viatura, local de levantamento e devolução e s datas escolhida para a página de reservas. -->
+                          <a href="reservas.php?id=<?= (int)$viatura['id'] ?>&local=<?= urlencode($local) 
+                          ?>&levantamento=<?= urlencode($levantamento) ?>&devolucao=<?= urlencode($devolucao) ?>">
+                          Reservar agora
+                         </a>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- 8. RODAPÉ -->
     <footer>
+
         <a href="sobre.html">Sobre a VIARENT</a>
+
         <a href="contactos.html">Contactos</a>
 
         <p>© 2026 VIARENT - Todos os direitos reservados.</p>
+
     </footer>
 
+
+    <!-- Liga o JavaScript responsável pela pesquisa e ordenação. -->
     <script src="javascript/script.js"></script>
 
 </body>
