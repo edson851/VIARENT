@@ -320,8 +320,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- RODAPÉ -->
     <footer>
         <a href="sobre.html">Sobre a VIARENT</a>
-        <a href="contactos.html">Contactos</a>
-        <a href="consultar-reservas.php">Gestão de Reservas</a>
+       <a href="contactos.php">Contactos</a>
+       <a href="admin/login.php">Gestão de Reservas</a>
 
         <p>© 2026 VIARENT - Todos os direitos reservados.</p>
     </footer>
