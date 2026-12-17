@@ -25,8 +25,35 @@ $devolucao = $_GET['devolucao'] ?? '';
 // Cada nome de viatura está associado ao respetivo ficheiro de imagem.
 $imagens = [
     'BMW Série 1' => 'bmw-serie1.jpg',
+    'Mercedes Classe A' => 'mercedes-classe-a.jpg',
+    'Audi A3' => 'audi-a3.jpg',
+    'Volkswagen Golf' => 'volkswagen-golf.jpg',
     'Renault Clio' => 'renault-clio.jpg',
-    'Peugeot 3008' => 'peugeot-3008.jpg'
+    'Peugeot 208' => 'peugeot-208.jpg',
+    'Toyota Yaris' => 'toyota-yaris.jpg',
+    'Fiat 500' => 'fiat-500.jpg',
+    'Opel Corsa' => 'opel-corsa.jpg',
+    'Seat Ibiza' => 'seat-ibiza.jpg',
+    'BMW X1' => 'bmw-x1.jpg',
+    'Mercedes GLA' => 'mercedes-gla.jpg',
+    'Audi Q3' => 'audi-q3.jpg',
+    'Volkswagen Tiguan' => 'volkswagen-tiguan.jpg',
+    'Peugeot 3008' => 'peugeot-3008.jpg',
+    'Nissan Qashqai' => 'nissan-qashqai.jpg',
+    'Toyota RAV4' => 'toyota-rav4.jpg',
+    'Hyundai Tucson' => 'hyundai-tucson.jpg',
+    'Kia Sportage' => 'kia-sportage.jpg',
+    'Dacia Duster' => 'dacia-duster.jpg',
+    'Tesla Model 3' => 'tesla-model-3.jpg',
+    'BMW Série 3' => 'bmw-serie-3.jpg',
+    'Mercedes Classe C' => 'mercedes-classe-c.jpg',
+    'Audi A4' => 'audi-a4.jpg',
+    'Volkswagen Passat' => 'volkswagen-passat.jpg',
+    'Porsche Cayenne' => 'porsche-cayenne.jpg',
+    'BMW X5' => 'bmw-x5.jpg',
+    'Mercedes GLE' => 'mercedes-gle.jpg',
+    'Audi Q7' => 'audi-q7.jpg',
+    'Range Rover Sport' => 'range-rover-sport.jpg'
 ];
 
 
@@ -67,7 +94,7 @@ $imagens = [
             <a href="index.html">Início</a>
             <a href="viaturas.php">Viaturas</a>
             <a href="sobre.html">Sobre nós</a>
-            <a href="contactos.html">Contactos</a>
+            <a href="contactos.php">Contactos</a>
         </nav>
 
     </header>
@@ -181,16 +208,14 @@ $imagens = [
     </main>
 
 
-    <!-- 8. RODAPÉ -->
+    <!--  RODAPÉ -->
     <footer>
+    <a href="sobre.html">Sobre a VIARENT</a>
+    <a href="contactos.php">Contactos</a>
+   <a href="admin/login.php">Gestão de Reservas</a>
 
-        <a href="sobre.html">Sobre a VIARENT</a>
-
-        <a href="contactos.html">Contactos</a>
-
-        <p>© 2026 VIARENT - Todos os direitos reservados.</p>
-
-    </footer>
+    <p>© 2026 VIARENT - Todos os direitos reservados.</p>
+</footer>
 
 
     <!-- Liga o JavaScript responsável pela pesquisa e ordenação. -->

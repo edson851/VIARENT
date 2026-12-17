@@ -36,7 +36,7 @@ $imagens = [
 <header class="cabecalho">
 
     <div class="logo">
-        <a href="index.html">
+        <a href="index.php">
             <img src="Imagens/logotipo.png" alt="Logótipo VIARENT">
         </a>
     </div>
@@ -49,7 +49,7 @@ $imagens = [
     <a href="index.php">Início</a>
     <a href="viaturas.php">Viaturas</a>
     <a href="sobre.html">Sobre nós</a>
-    <a href="contactos.html">Contactos</a>
+    <a href="contactos.php">Contactos</a>
 </nav>
 
 </header>
@@ -184,16 +184,13 @@ $imagens = [
     </main>
 
 
-    <!-- RODAPÉ -->
-    <footer>
+   <footer>
+    <a href="sobre.html">Sobre a VIARENT</a>
+    <a href="contactos.php">Contactos</a>
+   <a href="admin/login.php">Gestão de Reservas</a>
 
-        <a href="sobre.html">Sobre a VIARENT</a>
-
-        <a href="contactos.html">Contactos</a>
-
-        <p>© 2026 VIARENT - Todos os direitos reservados.</p>
-
-    </footer>
+    <p>© 2026 VIARENT - Todos os direitos reservados.</p>
+</footer>
 
         <script src="javascript/script.js"></script>
 

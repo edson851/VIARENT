@@ -29,6 +29,7 @@ $mensagemErro = "";
 // 5. GUARDAR A RESERVA
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Receber os dados do formulário
     $nome = trim($_POST['nome'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $telefone = trim($_POST['telefone'] ?? '');
@@ -66,34 +67,111 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         } else {
 
-            // Calcular o preço total
-            $dias = $inicio->diff($fim)->days;
-            $precoTotal = $dias * (float)$viatura['preco'];
+            try {
 
-            // Inserir a reserva na base de dados
-            $sql = "INSERT INTO reservas
-                (nome, email, telefone, viatura_id,
-                 data_levantamento, data_devolucao,
-                 local_levantamento, preco_total)
-                VALUES
-                (:nome, :email, :telefone, :viatura_id,
-                 :levantamento, :devolucao, :local, :preco)";
+                // Iniciar uma transação
+                $bd->beginTransaction();
 
-            $consulta = $bd->prepare($sql);
+                // Verificar se a viatura já está reservada nessas datas
+                $sql = "SELECT COUNT(*) FROM reservas
+                        WHERE viatura_id = :viatura_id
+                        AND data_levantamento < :devolucao
+                        AND data_devolucao > :levantamento";
 
-            $consulta->execute([
-                ':nome' => $nome,
-                ':email' => $email,
-                ':telefone' => $telefone,
-                ':viatura_id' => $id,
-                ':levantamento' => $levantamento,
-                ':devolucao' => $devolucao,
-                ':local' => $local,
-                ':preco' => $precoTotal
-            ]);
+                $consulta = $bd->prepare($sql);
 
-            $mensagemSucesso = "Reserva registada com sucesso! Total: " .
-                number_format($precoTotal, 2, ',', '.') . " €";
+                $consulta->execute([
+                    ':viatura_id' => $id,
+                    ':levantamento' => $levantamento,
+                    ':devolucao' => $devolucao
+                ]);
+
+                $reservasExistentes = $consulta->fetchColumn();
+
+                // Se existir uma reserva nas mesmas datas
+                if ($reservasExistentes > 0) {
+
+                    $bd->rollBack();
+
+                    $mensagemErro = "Esta viatura já está reservada para as datas selecionadas.";
+
+                } else {
+
+                    // Procurar o cliente pelo email
+                    $sql = "SELECT id FROM clientes
+                            WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))
+                            ORDER BY id DESC
+                            LIMIT 1";
+
+                    $consulta = $bd->prepare($sql);
+                    $consulta->execute([':email' => $email]);
+
+                    $cliente = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                    // Se o cliente não existir, registá-lo
+                    if ($cliente) {
+
+                        $clienteId = $cliente['id'];
+
+                    } else {
+
+                        $sql = "INSERT INTO clientes (nome, email, telefone)
+                                VALUES (:nome, :email, :telefone)";
+
+                        $consulta = $bd->prepare($sql);
+
+                        $consulta->execute([
+                            ':nome' => $nome,
+                            ':email' => $email,
+                            ':telefone' => $telefone
+                        ]);
+
+                        $clienteId = $bd->lastInsertId();
+                    }
+
+                    // Calcular o preço total
+                    $dias = $inicio->diff($fim)->days;
+                    $precoTotal = $dias * (float)$viatura['preco'];
+
+                    // Inserir a reserva
+                    $sql = "INSERT INTO reservas
+                        (nome, email, telefone, cliente_id, viatura_id,
+                         data_levantamento, data_devolucao,
+                         local_levantamento, preco_total)
+                        VALUES
+                        (:nome, :email, :telefone, :cliente_id, :viatura_id,
+                         :levantamento, :devolucao, :local, :preco)";
+
+                    $consulta = $bd->prepare($sql);
+
+                    $consulta->execute([
+                        ':nome' => $nome,
+                        ':email' => $email,
+                        ':telefone' => $telefone,
+                        ':cliente_id' => $clienteId,
+                        ':viatura_id' => $id,
+                        ':levantamento' => $levantamento,
+                        ':devolucao' => $devolucao,
+                        ':local' => $local,
+                        ':preco' => $precoTotal
+                    ]);
+
+                    // Confirmar as operações
+                    $bd->commit();
+
+                    $mensagemSucesso = "Reserva registada com sucesso! Total: " .
+                        number_format($precoTotal, 2, ',', '.') . " €";
+                }
+
+            } catch (Throwable $erro) {
+
+                // Cancelar as operações se ocorrer algum erro
+                if ($bd->inTransaction()) {
+                    $bd->rollBack();
+                }
+
+                $mensagemErro = "Não foi possível registar a reserva. Tente novamente.";
+            }
         }
     }
 }
@@ -131,7 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="index.php">Início</a>
             <a href="viaturas.php">Viaturas</a>
             <a href="sobre.html">Sobre nós</a>
-            <a href="contactos.html">Contactos</a>
+            <a href="contactos.php">Contactos</a>
         </nav>
 
     </header>
@@ -158,114 +236,79 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form id="formReserva" method="POST"
                   action="reservas.php?id=<?= (int)$viatura['id'] ?>">
 
-                <!-- NOME -->
                 <div class="grupo-campo">
-
                     <label for="nome">Nome completo</label>
-
                     <input type="text"
                            id="nome"
                            name="nome"
                            placeholder="Introduza o seu nome"
                            value="<?= htmlspecialchars($_POST['nome'] ?? '') ?>"
                            required>
-
                 </div>
 
-                <!-- EMAIL -->
                 <div class="grupo-campo">
-
                     <label for="email">Email</label>
-
                     <input type="email"
                            id="email"
                            name="email"
                            placeholder="Introduza o seu email"
                            value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
                            required>
-
                 </div>
 
-                <!-- TELEFONE -->
                 <div class="grupo-campo">
-
                     <label for="telefone">Telefone</label>
-
                     <input type="tel"
                            id="telefone"
                            name="telefone"
                            placeholder="Introduza o seu telefone"
                            value="<?= htmlspecialchars($_POST['telefone'] ?? '') ?>"
                            required>
-
                 </div>
 
-                <!-- VIATURA -->
                 <div class="grupo-campo">
-
                     <label for="viatura">Viatura selecionada</label>
-
                     <select id="viatura" required>
-
                         <option value="<?= htmlspecialchars((string)$viatura['preco']) ?>" selected>
                             <?= htmlspecialchars($viatura['marca'] . ' ' . $viatura['modelo']) ?>
                             - <?= htmlspecialchars((string)$viatura['preco']) ?> €/dia
                         </option>
-
                     </select>
-
                 </div>
 
-                <!-- DATA DE LEVANTAMENTO -->
                 <div class="grupo-campo">
-
                     <label for="dataLevantamento">Data de levantamento</label>
-
                     <input type="date"
                            id="dataLevantamento"
                            name="dataLevantamento"
                            value="<?= htmlspecialchars($_POST['dataLevantamento'] ?? '') ?>"
                            required>
-
                 </div>
 
-                <!-- DATA DE DEVOLUÇÃO -->
                 <div class="grupo-campo">
-
                     <label for="dataDevolucao">Data de devolução</label>
-
                     <input type="date"
                            id="dataDevolucao"
                            name="dataDevolucao"
                            value="<?= htmlspecialchars($_POST['dataDevolucao'] ?? '') ?>"
                            required>
-
                 </div>
 
-                <!-- LOCAL DE LEVANTAMENTO -->
                 <div class="grupo-campo">
-
                     <label for="localReserva">Local de levantamento</label>
-
                     <input type="text"
                            id="localReserva"
                            name="localReserva"
                            placeholder="Introduza o local de levantamento"
                            value="<?= htmlspecialchars($_POST['localReserva'] ?? '') ?>"
                            required>
-
                 </div>
 
-                <!-- PREÇO TOTAL -->
                 <div class="resultado-preco">
-
                     <h3>Preço total do aluguer</h3>
-
                     <p id="precoTotal">0,00 €</p>
-
                 </div>
 
-                <!-- BOTÃO -->
                 <button type="submit">Confirmar reserva</button>
 
             </form>
@@ -276,17 +319,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- RODAPÉ -->
     <footer>
-
         <a href="sobre.html">Sobre a VIARENT</a>
         <a href="contactos.html">Contactos</a>
+        <a href="consultar-reservas.php">Gestão de Reservas</a>
 
         <p>© 2026 VIARENT - Todos os direitos reservados.</p>
-
     </footer>
 
     <script src="javascript/script.js"></script>
 
 </body>
 </html>
-
-

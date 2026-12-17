@@ -10,4 +10,5 @@ if(!file_exists($ficheiroBD)){
 
 $bd = new PDO('sqlite:' . $ficheiroBD);
 $bd->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$bd->exec('PRAGMA foreign_keys = ON');
 

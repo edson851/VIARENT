@@ -1,4 +1,3 @@
-
 /* CONFIGURAÇÕES GERAIS */
 
 * {
@@ -74,36 +73,6 @@ body {
 
 
 /* CABEÇALHO RESPONSIVO */
-
-@media (max-width: 768px) {
-
-    .cabecalho {
-        padding: 15px 20px;
-        flex-wrap: wrap;
-    }
-
-    .logo h1 {
-        font-size: 24px;
-    }
-
-    .botao-menu {
-        display: block;
-    }
-
-    .cabecalho nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px 0;
-        text-align: center;
-    }
-
-    .botao-entrar {
-    display: inline-block;
-    margin: 10px auto;
-}
-}
 
 /* BOTÃO DO TELEMÓVEL */
 
@@ -327,57 +296,6 @@ footer p {
 }
 
 
-/* RESPONSIVIDADE PARA TELEMÓVEIS */
-
-    @media (max-width: 768px) {
-
-    /* APRESENTAÇÃO INICIAL */
-
-        .inicio {
-        flex-direction: column;
-        padding: 35px 20px;
-        gap: 5px;
-       }
-
-       .conteudo-inicio {
-        width: 100%;
-        }
-
-       .inicio h2 {
-        font-size: 30px;
-        line-height: 1.2;
-        margin-bottom: 15px;
-        }
-
-    /* PESQUISA */
-
-      .pesquisa-viaturas {
-        flex-direction: column;
-        align-items: stretch;
-        }
-
-      .pesquisa-viaturas input,
-      .pesquisa-viaturas button {
-        width: 100%;
-        }
-
-    /* IMAGEM PRINCIPAL  Telemovel*/
-
-      .imagem-principal {
-        width: 100%;
-        flex: none;
-        }
-
-      .imagem-principal img {
-        width: 100%;
-        max-width: 400px;
-        height: auto;
-        object-fit: contain;
-        transform: scale(1.15);
-        display: none;
-        }
-    }
-    
 .inicio .imagem-principal {
     display: none;
 }
@@ -455,7 +373,7 @@ footer p {
         height: 180px;
     }
 
-    .imagem-viatura img {
+   .imagem-viatura img {
         height: 100%;
         object-fit: cover;
     }
@@ -752,66 +670,77 @@ footer p {
 
 }
 
-
-/* ================================= */
 /* PÁGINA DE LOGIN */
-/* ================================= */
 
-.secao-login {
-    max-width: 450px;
-    margin: 70px auto;
-    padding: 40px;
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #111111;
+    box-sizing: border-box;
+}
+
+.caixa-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    box-sizing: border-box;
     background-color: #080D14;
     border: 1px solid #174766;
     border-radius: 15px;
     box-shadow: 0 0 25px rgba(0, 168, 255, 0.12);
+    text-align: center;
 }
 
-.secao-login h2 {
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 12px;
+.logo-login {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
+.caixa-login h1 {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.caixa-login p {
+    color: #B8C5D1;
+    margin-bottom: 20px;
+}
+
+.caixa-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.caixa-login label {
     color: white;
 }
 
-.secao-login > p {
-    text-align: center;
-    color: #B8C5D1;
-    margin-bottom: 35px;
-}
-
-#formLogin {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
-#formLogin .grupo-campo input {
+.caixa-login input {
     width: 100%;
+    padding: 13px;
     box-sizing: border-box;
-    padding: 14px;
     background-color: #111B29;
     border: 1px solid #174766;
     border-radius: 8px;
     color: white;
-    font-size: 14px;
 }
 
-#formLogin .grupo-campo input:focus {
+.caixa-login input:focus {
     outline: none;
     border-color: #00A8FF;
-    box-shadow: 0 0 8px rgba(0, 168, 255, 0.3);
 }
 
-.esqueceu-password {
-    color: #00A8FF;
-    text-align: right;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-#formLogin button {
-    padding: 14px;
+.caixa-login button {
+    padding: 13px;
     background-color: #00A8FF;
     color: white;
     border: none;
@@ -819,32 +748,34 @@ footer p {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-#formLogin button:hover {
+.caixa-login button:hover {
     background-color: #0085CC;
-    transform: translateY(-2px);
 }
 
-.criar-conta {
-    text-align: center;
-    color: #B8C5D1;
-    font-size: 14px;
+.caixa-login .erro-login {
+    color: #ff5555;
+    margin: 5px 0;
 }
 
-.criar-conta a {
+.voltar-inicio {
+    display: inline-block;
+    margin-top: 20px;
     color: #00A8FF;
     text-decoration: none;
-    font-weight: bold;
+}
+
+.voltar-inicio:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 768px) {
-    .secao-login {
-        margin: 35px 15px;
+    .caixa-login {
         padding: 25px 20px;
     }
 }
+
 
 
 /* ================================= */
@@ -1281,8 +1212,102 @@ footer p {
 }
 
 
+/* GESTÃO DE RESERVAS */
+
+.pagina-consultar-reservas {
+    min-height: 65vh;
+    padding: 50px 4%;
+}
+
+.conteudo-consultar-reservas {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.conteudo-consultar-reservas h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.conteudo-consultar-reservas > a {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #00A8FF;
+    text-decoration: none;
+}
+
+.conteudo-consultar-reservas > a:hover {
+    text-decoration: underline;
+}
+
+.descricao-reservas {
+    color: #B8C5D1;
+    margin-bottom: 25px;
+}
+
+.total-reservas {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 14px 20px;
+    background-color: #080D14;
+    border: 1px solid #174766;
+    border-radius: 8px;
+    color: white;
+}
+
+.total-reservas strong {
+    color: #00A8FF;
+}
+
+.tabela-reservas {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #080D14;
+    border: 1px solid #174766;
+    border-radius: 10px;
+}
+
+.tabela-reservas table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+}
+
+.tabela-reservas th {
+    padding: 15px 12px;
+    background-color: #102A40;
+    color: #00A8FF;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela-reservas td {
+    padding: 13px 12px;
+    color: white;
+    border-bottom: 1px solid #263747;
+}
+
+.tabela-reservas tr:hover {
+    background-color: #132536;
+}
+
+.preco-reserva {
+    color: #00A8FF !important;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.sem-reservas {
+    padding: 25px;
+    background-color: #080D14;
+    border-radius: 8px;
+    color: #B8C5D1;
+}
+
 /* ALINHAMENTO DO MENU DE NAVEGAÇÃO */
 
+/* CABEÇALHO E MENU RESPONSIVO */
 .cabecalho {
     display: flex;
     align-items: center;
@@ -1295,294 +1320,89 @@ footer p {
     gap: 30px;
 }
 
-.cabecalho nav a {
-    display: inline-flex;
-    align-items: center;
-}
-
-.cabecalho nav .botao-entrar {
-    justify-content: center;
-    margin: 0;
-    line-height: 1;
-}
-
-
-/* MELHORAR A VISIBILIDADE DAS VIATURAS */
-
-.cartao img {
-    width: 80%;
-    height: 200px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    
-}
-
-/* GARANTIR BOTÃO VISÍVEL NO TELEMÓVEL */
-
-@media (max-width: 768px) {
-    .botao-menu {
-        display: block;
-    }
-}
-
-/* ORGANIZAÇÃO DOS BOTÕES NO TELEMÓVEL */
-
-.acoes-menu {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-@media (max-width: 768px) {
-
-    .acoes-menu .botao-menu {
-        display: block;
-    }
-
-    .acoes-menu .botao-entrar {
-        display: inline-block;
-        margin: 0;
-        padding: 9px 18px;
-    }
-
-}
-
-/* ORGANIZAÇÃO DO CABEÇALHO */
-
-/* COMPUTADOR */
-@media (min-width: 769px) {
-
-    .logo {
-        order: 1;
-    }
-
-    .cabecalho nav {
-        order: 2;
-    }
-
-    .acoes-menu {
-        order: 3;
-    }
-
-    .acoes-menu .botao-menu {
-        display: none;
-    }
-
-    .acoes-menu .botao-entrar {
-        display: inline-block;
-        margin: 0;
-    }
-}
-
-/* TELEMÓVEL */
-@media (max-width: 768px) {
-
-    .cabecalho {
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        order: 1;
-    }
-
-    .acoes-menu {
-        order: 2;
-    }
-
-    .cabecalho nav {
-        order: 3;
-        width: 100%;
-    }
-
-    .acoes-menu .botao-menu {
-        display: block;
-    }
-
-    .acoes-menu .botao-entrar {
-        display: inline-block;
-        margin: 0;
-    }
-}
-
-/* FUNDO AZUL DA PÁGINA VIATURAS NO TELEMÓVEL */
-
-@media (max-width: 768px) {
-
-    .catalogo-viaturas {
-        background: linear-gradient(
-            180deg,
-            #0B2740 0%,
-            #102F4A 50%,
-            #080D14 100%
-        );
-    }
-
-}
-
-@media (max-width: 768px) {
-
-    .cabecalho nav {
-        display: none;
-    }
-
-    .cabecalho nav.menu-aberto {
-        display: flex;
-    }
-
-}
+.cabecalho nav a { display: inline-flex; align-items: center; }
+.cabecalho nav .botao-entrar { justify-content: center; margin: 0; line-height: 1; }
+.acoes-menu { display: flex; align-items: center; gap: 12px; }
 
 @media (min-width: 769px) {
-
-    .cabecalho nav {
-        display: flex;
-    }
-
+    .logo { order: 1; }
+    .cabecalho nav { order: 2; display: flex; }
+    .acoes-menu { order: 3; }
+    .acoes-menu .botao-menu { display: none; }
+    .acoes-menu .botao-entrar { display: inline-block; margin: 0; }
 }
 
-
-/* TEXTOS POR CIMA DAS DATAS */
-
-.campo-pesquisa {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+@media (max-width: 768px) {
+    .cabecalho { padding: 15px 20px; flex-wrap: wrap; }
+    .logo { order: 1; }
+    .logo h1 { font-size: 24px; }
+    .acoes-menu { order: 2; }
+    .acoes-menu .botao-menu { display: block; }
+    .acoes-menu .botao-entrar { display: inline-block; margin: 0; padding: 9px 18px; }
+    .cabecalho nav { order: 3; display: none; width: 100%; flex-direction: column; gap: 20px; padding: 20px 0; text-align: center; }
+    .cabecalho nav.menu-aberto { display: flex; }
+    .catalogo-viaturas { background: linear-gradient(180deg, #0B2740 0%, #102F4A 50%, #080D14 100%); }
+    .lista-viaturas { flex-direction: column; align-items: center; gap: 25px; }
+    .cartao { width: 100%; max-width: 350px; }
+    .imagem-viatura { height: 180px; }
+    .imagem-viatura img { object-fit: contain; }
+    .pesquisa-viaturas { flex-direction: column; align-items: stretch; width: 100%; }
+    .pesquisa-viaturas > input, .pesquisa-viaturas .campo-pesquisa, .pesquisa-viaturas button { width: 100%; min-width: 0; height: auto; }
+    .pesquisa-viaturas > input, .pesquisa-viaturas .campo-pesquisa input, .pesquisa-viaturas button { height: 46px; }
+    .secao-reservas { margin: 30px 15px; padding: 25px 18px; }
+    #formReserva { grid-template-columns: 1fr; }
+    .sobre-hero { padding: 55px 20px; }
+    .sobre-hero h1, .contactos-hero h1 { font-size: 32px; }
+    .sobre-conteudo, .equipa-cartoes, .contactos-container { grid-template-columns: 1fr; }
+    .sobre-conteudo, .contactos-container { margin: 35px auto; }
+    .contactos-hero { padding: 45px 20px; }
+    .pagina-consultar-reservas { padding: 30px 15px; }
+    .conteudo-consultar-reservas h1 { font-size: 25px; }
 }
 
-.campo-pesquisa label {
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
+@media (max-width: 900px) {
+    .valores-cartoes { grid-template-columns: repeat(2, 1fr); }
 }
 
-
-/* ALINHAMENTO DOS CAMPOS DE PESQUISA */
-
-.pesquisa-viaturas {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
+@media (max-width: 550px) {
+    .valores-cartoes { grid-template-columns: 1fr; }
 }
 
-.pesquisa-viaturas > input,
-.pesquisa-viaturas .campo-pesquisa {
-    flex: 1;
-    min-width: 0;
-}
-
-.campo-pesquisa {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.campo-pesquisa label {
-    min-height: 15px;
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.campo-pesquisa input {
+/* CAMPOS DE PESQUISA DA PÁGINA INICIAL */
+.campo-pesquisa { display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; }
+.campo-pesquisa label { min-height: 15px; color: white; font-size: 12px; font-weight: 600; }
+.campo-pesquisa input { width: 100%; height: 46px; box-sizing: border-box; }
+.pesquisa-viaturas { align-items: flex-end; }
+.pesquisa-viaturas > input, .pesquisa-viaturas .campo-pesquisa, .pesquisa-viaturas button { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; }
+.pesquisa-viaturas button {
+    padding: 10px 12px;
+    height: 46px;
+    font-size: 16px;
     width: 100%;
     box-sizing: border-box;
-}
-
-.pesquisa-viaturas button {
+    white-space: nowrap;
     flex-shrink: 0;
 }
+/* IMAGENS DAS VIATURAS: manter o automóvel inteiro */
+.imagem-viatura { overflow: hidden; }
+.imagem-viatura img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 
-
-/* DEIXAR TODOS OS BLOCOS DA PESQUISA DO MESMO TAMANHO */
-
-.pesquisa-viaturas {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
+/* Mensagem de sucesso dos contactos */
+.mensagem-sucesso {
+    background-color: #123d2b;
+    border: 1px solid #16a34a;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
-.pesquisa-viaturas > input,
-.pesquisa-viaturas .campo-pesquisa,
-.pesquisa-viaturas button {
-    flex: 1;
-    width: 0;
-    min-width: 0;
-    height: 46px;
-    box-sizing: border-box;
+.mensagem-sucesso strong {
+    color: #4ade80;
+    display: block;
+    margin-bottom: 5px;
 }
 
-.pesquisa-viaturas > input,
-.campo-pesquisa input {
-    height: 46px;
+.mensagem-sucesso p {
+    margin: 0;
 }
-
-.campo-pesquisa {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 5px;
-}
-
-.campo-pesquisa label {
-    height: 15px;
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.campo-pesquisa input {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.pesquisa-viaturas button {
-    padding: 0 12px;
-    white-space: nowrap;
-}
-
-/* CORRIGIR FORMULÁRIO DE PESQUISA NO TELEMÓVEL */
-
-@media (max-width: 768px) {
-
-    .pesquisa-viaturas {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        gap: 12px;
-    }
-
-    .pesquisa-viaturas > input,
-    .pesquisa-viaturas .campo-pesquisa,
-    .pesquisa-viaturas button {
-        flex: none;
-        width: 100%;
-        min-width: 0;
-        height: auto;
-        box-sizing: border-box;
-    }
-
-    .pesquisa-viaturas > input,
-    .pesquisa-viaturas .campo-pesquisa input {
-        width: 100%;
-        height: 46px;
-    }
-
-    .pesquisa-viaturas button {
-        height: 46px;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -103,11 +103,9 @@ if (listaViaturas && pesquisa && ordenarPreco) {
 }
 
 
-
 /* ================================= */
 /* CALCULADORA DE RESERVAS */
 /* ================================= */
-
 
 const formReserva = document.querySelector("#formReserva");
 
@@ -120,6 +118,7 @@ if (formReserva) {
     const localReserva = document.querySelector("#localReserva");
 
     // RECEBER DADOS DA PESQUISA DA PÁGINA INICIAL
+
     const parametros = new URLSearchParams(window.location.search);
 
     const localRecebido = parametros.get("local");
@@ -131,6 +130,7 @@ if (formReserva) {
     if (devolucaoRecebida) devolucao.value = devolucaoRecebida;
 
     // IMPEDIR DATAS ANTERIORES A HOJE
+
     const hoje = new Date();
     hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
 
@@ -140,6 +140,7 @@ if (formReserva) {
     devolucao.min = dataAtual;
 
     // CALCULAR O PREÇO
+
     function calcularPreco() {
 
         if (!viatura.value || !levantamento.value || !devolucao.value) {
@@ -165,9 +166,12 @@ if (formReserva) {
             total.toFixed(2).replace(".", ",") + " €";
     }
 
+    // Calcular o preço inicialmente
+
     calcularPreco();
 
     // ATUALIZAR A DATA MÍNIMA DE DEVOLUÇÃO
+
     levantamento.addEventListener("change", function() {
 
         devolucao.min = levantamento.value;
@@ -177,13 +181,16 @@ if (formReserva) {
         }
 
         calcularPreco();
+
     });
 
     // RECALCULAR O PREÇO
+
     viatura.addEventListener("change", calcularPreco);
     devolucao.addEventListener("change", calcularPreco);
 
-    // VALIDAR O FORMULÁRIO ANTES DE ENVIAR
+    // VALIDAR OS DADOS ANTES DE ENVIAR A RESERVA
+
     formReserva.addEventListener("submit", function(event) {
 
         if (!viatura.value || !levantamento.value || !devolucao.value) {
@@ -201,14 +208,12 @@ if (formReserva) {
             return;
         }
 
-        calcularPreco();
-
-        
+        // Se os dados estiverem corretos,
         // o formulário será enviado automaticamente para o PHP.
+
     });
 
 }
-
 
 
 /* ================================= */
@@ -221,23 +226,21 @@ if (formContacto) {
 
     formContacto.addEventListener("submit", function(event) {
 
-        event.preventDefault();
-
-        const nome = document.querySelector("#nomeContacto").value;
-        const email = document.querySelector("#emailContacto").value;
-        const assunto = document.querySelector("#assuntoContacto").value;
-        const mensagem = document.querySelector("#mensagemContacto").value;
+        const nome = document.querySelector("#nomeContacto").value.trim();
+        const email = document.querySelector("#emailContacto").value.trim();
+        const assunto = document.querySelector("#assuntoContacto").value.trim();
+        const mensagem = document.querySelector("#mensagemContacto").value.trim();
 
         if (!nome || !email || !assunto || !mensagem) {
 
+            event.preventDefault();
+
             alert("Por favor, preencha todos os campos.");
 
-            return;
         }
 
-        alert("Obrigado pelo seu contacto! A sua mensagem foi preenchida com sucesso.");
-
-        formContacto.reset();
+        // Se estiver tudo preenchido, o formulário
+        // será enviado normalmente para o PHP.
 
     });
 
@@ -280,7 +283,8 @@ if (formPesquisa) {
     const levantamento = document.querySelector("#dataLevantamento");
     const devolucao = document.querySelector("#dataDevolucao");
 
-    // Impedir a escolha de datas anteriores a hoje
+    // IMPEDIR A ESCOLHA DE DATAS ANTERIORES A HOJE
+
     const hoje = new Date();
     hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
 
@@ -289,7 +293,8 @@ if (formPesquisa) {
     levantamento.min = dataAtual;
     devolucao.min = dataAtual;
 
-    // Atualizar a data mínima de devolução
+    // ATUALIZAR A DATA MÍNIMA DE DEVOLUÇÃO
+
     levantamento.addEventListener("change", function() {
 
         devolucao.min = levantamento.value;
@@ -300,7 +305,8 @@ if (formPesquisa) {
 
     });
 
-    // Executar a pesquisa
+    // EXECUTAR A PESQUISA
+
     formPesquisa.addEventListener("submit", function(event) {
 
         event.preventDefault();
@@ -317,14 +323,16 @@ if (formPesquisa) {
             return;
         }
 
-        // Preparar os dados da pesquisa
+        // PREPARAR OS DADOS DA PESQUISA
+
         const parametros = new URLSearchParams();
 
         parametros.set("local", nomeLocal);
         parametros.set("levantamento", levantamento.value);
         parametros.set("devolucao", devolucao.value);
 
-        // Encaminhar para a página de reservas
+        // ENCAMINHAR PARA A PÁGINA DE VIATURAS
+
         window.location.href = "viaturas.php?" + parametros.toString();
 
     });
